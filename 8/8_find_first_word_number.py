@@ -1,13 +1,14 @@
 # 31505
 from itertools import product
 
+LETTERS = sorted(set("АКЦЕНТ"))
 
-letters = sorted(set("АКЦЕНТ"))
-for index, comb in enumerate(product(letters, repeat=5), start=1):
+
+for index, comb in enumerate(product(LETTERS, repeat=5), start=1):
     if index % 2 != 0:
         continue
 
-    if comb[0] == "А" or comb[0] == "Е" or comb[0] == "К":
+    if comb[0] in ("А", "Е", "К"):
         continue
 
     if comb.count("Т") < 1:
