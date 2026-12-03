@@ -3,5 +3,5 @@
 # И наконец переводим все условия в язык питона
 # Также можно использовать какие-то доп функции
 with open("path_to_file.csv") as file:
-    for line in file.readlines():
+    for line in file:
         numbers = list(map(int, line.split(";")))
