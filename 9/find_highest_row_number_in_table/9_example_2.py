@@ -1,51 +1,60 @@
-# 24346
+# Источник: kompege.ru
+# id задачи: 24346
+
+# Для этой задачи нам понадобится Counter, чтобы определять
+# повторяющиеся элементы
 from collections import Counter
 
 
-def is_all_numbers_repeated(nums: list[int]) -> bool:
-    counter = Counter(nums)
-    for num_count in counter.values():
-        if num_count == 1:
-            return False
-
-    return True
+# В этом примере рассматривается прототип 9 номера, в котором нужно найти
+# наибольшего номер строки, подходящая под какие-то условия
 
 
-def find_repeated_numbers(nums: list[int]) -> list:
-    counter = Counter(nums)
-    result = []
-    for num, num_count in counter.items():
-        if num_count > 1:
-            result.extend([num] * num_count)
-
-    return result
-
-
-def find_unique_numbers(nums: list[int]) -> list:
-    counter = Counter(nums)
-    result = []
-    for num, num_count in counter.items():
-        if num_count == 1:
-            result.append(num)
-
-    return result
-
-
+# Открываем файл с конструкцией with open("имя_файла.csv") as file
+# Конечно, можно использовать pathlib, но как по мне он тут
+# бесполезен, так как скорее всего вы на ЕГЭ будете все файлы складывать
+# в одну папку и
+# + конструкция with open... гарантированно закроет файл при какой-то ошибке
 with open("9_24346.csv") as file:
+    # Это переменная отвечает за наибольший номер строки
     highest_number = -1
     for index, line in enumerate(file, start=1):
+        # Разберём на конкретном примере, что делает эта строчка кода.
+        # Допустим, у вас есть строка 1;10;7;6
+        # Сначала питон разделит строку на раздельные символы по
+        # символу ";", это как раз делает split(";")
+        # то есть line.split(";") -> ['1', '10', '7', '6']
+        # далее map(int, line.split(";")), он переводит каждый
+        # элемент массива из str в int, НО на выходе получится объект
+        # map, чтобы его перевести в list, нужно вызвать лист
+        # и тогда уже получится [1, 10, 7, 6]
         numbers = list(map(int, line.split(";")))
 
+        # Сумма всех чисел строки должна быть нечётной
         if sum(numbers) % 2 == 0:
             continue
 
-        if is_all_numbers_repeated(numbers):
+        # Создаём Counter из модуля collections
+        counter = Counter(numbers)
+
+        # По условию задачи, в строке должны быть как повторяющиеся, так
+        # и неповторяющиеся числа.
+        # Если у нас все числа повторяются, то это противоречие условию задачи
+        if all(count > 1 for count in counter.values()):
             continue
 
-        repeated_numbers = find_repeated_numbers(numbers)
-        unique_numbers = find_unique_numbers(numbers)
+        # Находим сумму повторяющихся чисел
+        sum_repeated = sum(num * count for num, count in counter.items() if count > 1)
+        # Находим сумму уникальных чисел
+        sum_unique = sum(num for num, count in counter.items() if count == 1)
 
-        if sum(repeated_numbers) ** 2 > sum(unique_numbers) ** 2:
+        # Квадрат суммы всех повторяющихся чисел строки больше квадрата
+        # суммы всех её неповторяющихся чисел
+        if sum_repeated ** 2 > sum_unique ** 2:
+            # Если нашли такой номер, который подходит под все условия,
+            # то присваиваем highest_number текущий index
+
+            # Последнее присвоение как раз будет наибольшим номером строки
             highest_number = index
 
     print(highest_number)
