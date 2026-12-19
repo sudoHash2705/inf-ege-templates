@@ -17,10 +17,10 @@ with open("22_33413.csv") as file:
         dependencies[process_id_b] = process_dependency
 
 
-def finish_time(pid: int) -> int:
-    if not dependencies[pid]:
-        return durations[pid]
-    return durations[pid] + max(finish_time(dep) for dep in dependencies[pid])
+def finish_time(process_id: int) -> int:
+    if not dependencies[process_id]:
+        return durations[process_id]
+    return durations[process_id] + max(finish_time(dep) for dep in dependencies[process_id])
 
 
 all_times = sorted(finish_time(pid) for pid in durations)
