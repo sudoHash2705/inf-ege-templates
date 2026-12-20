@@ -4,19 +4,19 @@
 # В этом примере рассматривается прототип 9 номера,
 # в котором нужно найти кол-во строк, выполняющие какие-то условия
 
-# Для этого номера нам понадобиться Counter.
-# Counter создаёт dict из элементов массива и их повторений,
+# Для этого номера нам понадобится Counter.
+# Counter создаёт dict из элементов массива и количества их повторений,
 # например, Counter([1, 1, 2, 2, 2, 3, 3, 3, 4]) -> Counter({2: 3, 3: 3, 1: 2, 4: 1})
 from collections import Counter
 
 
 # По условию задачи максимальный элемент должен повторяться 3 или 4 раза,
 # остальные числа должны быть различные
-def has_repeated_max_only(nums: list[int], max_num: int) -> bool:
+def has_repeated_max_only(nums: list[int]) -> bool:
+    max_num = max(nums)
     counter = Counter(nums)
     if not (3 <= counter[max_num] <= 4):
         return False
-
     # Тут мы dict разбивает на items(число, кол-во в массиве), к примеру
     # {2: 3, 3: 3, 1: 2, 4: 1} -> dict_items([(2, 3), (3, 3), (1, 2), (4, 1)])
     for num, num_count in counter.items():
@@ -24,7 +24,6 @@ def has_repeated_max_only(nums: list[int], max_num: int) -> bool:
         # элементу, то это противоречит условию, возвращаем False
         if num != max_num and num_count > 1:
             return False
-
     # Если всё нормально, возвращаем True
     return True
 
@@ -33,7 +32,6 @@ def has_repeated_max_only(nums: list[int], max_num: int) -> bool:
 # Тут всё просто: если у числа num_count = 1, значит это число встречается 1 раз
 def find_unique_nums(nums: list[int]) -> list:
     counter = Counter(nums)
-
     result = []
     for num, num_count in counter.items():
         if num_count == 1:
@@ -42,10 +40,6 @@ def find_unique_nums(nums: list[int]) -> list:
 
 
 # Открываем файл с конструкцией with open("имя_файла.csv") as file
-# Конечно, можно использовать pathlib, но как по мне он тут
-# бесполезен, так как скорее всего вы на ЕГЭ будете все файлы складывать
-# в одну папку и
-# + конструкция with open... гарантированно закроет файл при какой-то ошибке
 with open("9_24889.csv") as file:
     count = 0
     for line in file:
@@ -59,13 +53,9 @@ with open("9_24889.csv") as file:
         # map, чтобы его перевести в массив, нужно вызвать list
         # и тогда уже получится [1, 10, 7, 6]
         numbers = list(map(int, line.split(";")))
-
-        # Максимальный элемент последовательности
-        max_element = max(numbers)
-
         # Если повторяется не только максимальный элемент,
         # то такие числа не подходят
-        if not has_repeated_max_only(numbers, max_element):
+        if not has_repeated_max_only(numbers):
             continue
 
         # Находим 'уникальные' числа и сортируем их по возрастанию
