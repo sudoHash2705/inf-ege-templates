@@ -17,7 +17,7 @@ def has_repeated_max_only(nums: list[int]) -> bool:
     counter = Counter(nums)
     if not (3 <= counter[max_num] <= 4):
         return False
-    # Тут мы dict разбивает на items(число, кол-во в массиве), к примеру
+    # Тут мы dict разбиваем на items (пары (ключ, значение)), к примеру
     # {2: 3, 3: 3, 1: 2, 4: 1} -> dict_items([(2, 3), (3, 3), (1, 2), (4, 1)])
     for num, num_count in counter.items():
         # Если какое-то число повторилось и оно НЕ равняется максимальному
